@@ -1,0 +1,33 @@
+{
+  "name": "@automation-template/typescript",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript automation package — Cucumber + swappable backends",
+  "scripts": {
+    "test": "cucumber-js ../../features --require-module tsx/cjs --require 'src/**/*.ts'",
+    "test:smoke": "cucumber-js ../../features/examples/smoke.feature --tags @smoke --require-module tsx/cjs --require 'src/**/*.ts'",
+    "test:registration": "cross-env AUTO_ENV=halo-dev2 AUTO_RUN_NAME=\"Arise HALO Registration\" cucumber-js --profile registration",
+    "test:playwright": "cross-env AUTO_BACKEND=playwright npm run test:smoke",
+    "test:selenium": "cross-env AUTO_BACKEND=selenium npm run test:smoke",
+    "test:e2e": "cross-env AUTO_ENV=halo-dev2 AUTO_FORCE_LOGIN=true AUTO_RUN_NAME=\"Arise HALO Registration E2E\" cucumber-js --profile e2e",
+    "test:validation": "cross-env AUTO_ENV=halo-dev2 AUTO_FORCE_LOGIN=true AUTO_RUN_NAME=\"Arise HALO Registration Field Validations\" cucumber-js --profile validation",
+    "test:e2e:pending": "cross-env AUTO_ENV=halo-dev2 AUTO_FORCE_LOGIN=true AUTO_RUN_NAME=\"Arise HALO Registration E2E (pending)\" cucumber-js --profile e2e-pending"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^11.0.0",
+    "dotenv": "^16.6.1",
+    "imapflow": "^2.12.2",
+    "js-yaml": "^4.1.0",
+    "mailparser": "^3.15.0",
+    "playwright": "^1.51.0",
+    "selenium-webdriver": "^4.28.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/mailparser": "^3.9.0",
+    "@types/node": "^22.0.0",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}

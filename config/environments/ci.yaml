@@ -1,0 +1,10 @@
+baseUrl: https://example.com
+apiBaseUrl: https://example.com/api
+
+roles:
+  admin:
+    emailKey: AUTO_ROLE_ADMIN_EMAIL
+    passwordKey: AUTO_ROLE_ADMIN_PASSWORD
+  user:
+    emailKey: AUTO_ROLE_USER_EMAIL
+    passwordKey: AUTO_ROLE_USER_PASSWORD

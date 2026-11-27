@@ -1,0 +1,9 @@
+# Answers for the skills assessment. Clinical RN questions seen on halo-dev2 on 2026-11-26.
+# wrongAnswers: an option text that is known to be wrong, used to fail the assessment on purpose
+# (all five scored 0%). Add correctAnswers when the dev team supplies them.
+wrongAnswers:
+  "What is the best action?": "Give the dose with food"
+  "Which task may a registered nurse delegate to an unlicensed assistant?": "Admission assessment of a new patient"
+  "Which patient should be seen first?": "mild pain rated 4 out of 10"
+  "Which lab test is most often used to guide dose changes?": "Hemoglobin A1C"
+  "What is the first action?": "Give a pain medicine and continue"

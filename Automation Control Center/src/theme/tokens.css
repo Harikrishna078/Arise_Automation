@@ -1,0 +1,61 @@
+:root {
+  --background: 222 47% 6%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 9%;
+  --card-foreground: 210 40% 98%;
+  --muted: 217 33% 14%;
+  --muted-foreground: 215 20% 65%;
+  --border: 217 33% 18%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 222 47% 6%;
+  --accent: 217 33% 14%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 72% 51%;
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+  --skipped: 45 93% 47%;
+  --status-passed: 142 71% 45%;
+  --status-failed: 0 72% 51%;
+  --status-skipped: 45 93% 47%;
+  --status-running: 217 91% 60%;
+  --status-pending: 215 16% 47%;
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+}
+
+.light {
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 98%;
+  --card-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222 47% 11%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-skipped: hsl(var(--skipped));
+  --color-status-passed: hsl(var(--status-passed));
+  --color-status-failed: hsl(var(--status-failed));
+  --color-status-skipped: hsl(var(--status-skipped));
+  --color-status-running: hsl(var(--status-running));
+  --color-status-pending: hsl(var(--status-pending));
+}

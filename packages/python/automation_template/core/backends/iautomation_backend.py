@@ -1,0 +1,36 @@
+from abc import ABC, abstractmethod
+
+
+class IAutomationBackend(ABC):
+    @abstractmethod
+    def launch(self) -> None: ...
+
+    @abstractmethod
+    def quit(self) -> None: ...
+
+    @abstractmethod
+    def navigate(self, url: str) -> None: ...
+
+    @abstractmethod
+    def click(self, locator: str) -> None: ...
+
+    @abstractmethod
+    def type(self, locator: str, text: str) -> None: ...
+
+    @abstractmethod
+    def wait_for(self, locator: str, timeout_ms: int = 30000) -> None: ...
+
+    @abstractmethod
+    def screenshot(self, file_path: str) -> None: ...
+
+    @abstractmethod
+    def get_current_url(self) -> str: ...
+
+    @abstractmethod
+    def get_title(self) -> str: ...
+
+    @abstractmethod
+    def get_text(self, locator: str) -> str: ...
+
+    @abstractmethod
+    def is_visible(self, locator: str) -> bool: ...

@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CoreEngineContract",
+  "description": "Every language package must implement these 9 modules with identical lifecycle events.",
+  "modules": [
+    "ConfigManager",
+    "DriverManager",
+    "ExecutionEngine",
+    "LoggingEngine",
+    "ReportingEngine",
+    "PluginManager",
+    "EventBus",
+    "ErrorHandler",
+    "RetryManager"
+  ],
+  "lifecycleEvents": [
+    { "name": "suite:start", "payload": ["env", "tags", "workerId"] },
+    { "name": "scenario:start", "payload": ["name", "tags", "role"] },
+    { "name": "step:start", "payload": ["stepText"] },
+    { "name": "step:end", "payload": ["stepText", "durationMs", "status"] },
+    { "name": "step:fail", "payload": ["error", "screenshotPath"] },
+    { "name": "scenario:end", "payload": ["status", "durationMs"] },
+    { "name": "suite:end", "payload": ["passed", "failed", "skipped"] }
+  ],
+  "crossLanguageGuarantees": {
+    "logFormat": "YYYY-MM-DD HH:mm:ss,mmm - AutomationTemplate - LEVEL - message",
+    "artifactPaths": ["logs/", "reports/", "screenshots/"],
+    "envPrefix": "AUTO_"
+  }
+}

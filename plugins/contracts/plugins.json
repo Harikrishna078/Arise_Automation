@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PluginContract",
+  "plugins": {
+    "AuthenticationPlugin": {
+      "lifecycle": ["onInit", "login", "logout"],
+      "stub": "NoOpAuthPlugin"
+    },
+    "ReportingPlugin": {
+      "lifecycle": ["onInit", "onScenarioEnd", "onSuiteEnd"],
+      "stub": "NoOpReportingPlugin"
+    },
+    "DatabasePlugin": {
+      "lifecycle": ["onInit", "setup", "teardown"],
+      "stub": "NoOpDatabasePlugin"
+    },
+    "CloudPlugin": {
+      "lifecycle": ["onInit", "getRemoteDriver"],
+      "stub": "NoOpCloudPlugin"
+    },
+    "NotificationPlugin": {
+      "lifecycle": ["onInit", "notify"],
+      "stub": "NoOpNotificationPlugin"
+    },
+    "AIPlugin": {
+      "lifecycle": ["onInit", "suggestLocator", "generateSteps"],
+      "stub": "NoOpAIPlugin"
+    },
+    "PerformancePlugin": {
+      "lifecycle": ["onInit", "captureMetrics"],
+      "stub": "NoOpPerformancePlugin"
+    },
+    "SecurityPlugin": {
+      "lifecycle": ["onInit", "scan"],
+      "stub": "NoOpSecurityPlugin"
+    },
+    "SelfHealingPlugin": {
+      "lifecycle": ["findElement"],
+      "stub": "NoOpSelfHealingPlugin"
+    },
+    "VisualTestingPlugin": {
+      "lifecycle": ["compareScreenshot"],
+      "stub": "NoOpVisualTestingPlugin"
+    },
+    "AccessibilityPlugin": {
+      "lifecycle": ["scanPage"],
+      "stub": "NoOpAccessibilityPlugin"
+    },
+    "FlakyDetectionPlugin": {
+      "lifecycle": ["onSuiteEnd"],
+      "stub": "NoOpFlakyDetectionPlugin"
+    },
+    "TestSelectionPlugin": {
+      "lifecycle": ["filterScenarios"],
+      "stub": "NoOpTestSelectionPlugin"
+    },
+    "SmartRetryPlugin": {
+      "lifecycle": ["shouldRetry"],
+      "stub": "NoOpSmartRetryPlugin"
+    },
+    "AnalyticsPlugin": {
+      "lifecycle": ["onEvent"],
+      "stub": "NoOpAnalyticsPlugin"
+    }
+  }
+}

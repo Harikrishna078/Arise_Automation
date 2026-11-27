@@ -1,0 +1,94 @@
+# Arise HALO registration locators (explored live on https://halo-dev2.arise.com/ via Playwright MCP).
+# The app exposes no data-testid/id attributes, so role/text selectors are used (accessibility-based, stable).
+
+# --- Home page ---
+homeRegisterButton: 'header >> role=link[name="Register"]'
+homeSignInLink: 'role=link[name="Sign in"]'
+
+# --- Registration Start choice modal (route: /register) ---
+startModalHeading: 'role=heading[name="Choose how you want to complete your Profile"]'
+startModalCloseButton: 'button[aria-label="Close"]'
+manualFillCard: 'role=button[name=/^Manual fill/]'
+manualFillCardTitle: 'role=button[name=/^Manual fill/] >> text="Manual fill"'
+manualFillCardDescription: 'text="Complete each step yourself, one section at a time, with full control over every field."'
+manualFillCardAction: 'text="Continue manual fill"'
+documentFillCard: 'role=button[name=/^Fill from existing document/]'
+documentFillCardTitle: 'role=button[name=/^Fill from existing document/] >> text="Fill from existing document"'
+documentFillCardDescription: 'text=/Upload a document \(such as a resume, CV, or portfolio\) to autofill your details/'
+documentFillCardAction: 'text="Upload document"'
+startModalNote: 'text="For faster setup, filling from an existing document is recommended."'
+continueExistingLink: 'role=button[name="Continue an existing registration"]'
+accessPortalLink: 'role=link[name="Access your portal"]'
+
+# --- Verify your email screen (shown after Continue existing / Manual fill / Fill from document) ---
+verifyEmailHeading: 'role=heading[name="Verify your email to start your registration"]'
+verifyFirstName: 'input[placeholder="Jane"]'
+verifyLastName: 'input[placeholder="Smith"]'
+verifyEmail: 'input[placeholder="jane@example.com"]'
+sendCodeButton: 'role=button[name="Send code"]'
+verifyBackButton: 'role=button[name="Back"s]'
+verifyCodeInput: 'input[placeholder="••••••••"]'
+verifyCodeButton: 'role=button[name="Verify"]'
+
+# --- Registration wizard shell behind the modal ---
+stepIndicator: 'text="STEP 1 OF 4" >> nth=0'
+step1Heading: 'role=heading[name="Tell us who you are"]'
+
+# --- Cookie banner (shown on first visit) ---
+cookieReject: 'role=dialog[name="Cookie preferences"] >> role=button[name="Reject"]'
+
+# --- Generic helpers (placeholders are filled by resolveLocatorWith) ---
+messageText: 'text={text} >> nth=0'
+errorMessage: '[data-field-error="true"]:has-text("{text}") >> nth=0'
+optionByText: '[role=option]:text-is("{text}")'
+certificationChip: 'xpath=//button[contains(normalize-space(),"{text}")]'
+certificationChipSelected: 'xpath=//button[starts-with(normalize-space(),"✓") and contains(normalize-space(),"{text}")]'
+reviewValue: 'xpath=//p[normalize-space()="{label}"]/following-sibling::p[1]'
+
+# --- Step 1: Personal information ---
+dobMonth: 'role=combobox[name="Birth month"]'
+dobDay: 'role=textbox[name="Birth day"]'
+dobYear: 'role=textbox[name="Birth year"]'
+addressLine1: 'input[placeholder="123 Main St"]'
+cityInput: 'input[placeholder="Springfield"]'
+stateCombobox: 'xpath=//*[starts-with(normalize-space(.),"State/Province") and string-length(normalize-space(.))<20]/following::*[@role="combobox"][1]'
+zipInput: 'input[placeholder="e.g. 62704"]'
+phoneInput: 'input[placeholder="(512) 763-4891"]'
+ssnInput: 'input[placeholder="123-45-6789"]'
+timeZoneCombobox: 'xpath=//*[starts-with(normalize-space(.),"Time zone") and string-length(normalize-space(.))<15]/following::*[@role="combobox"][1]'
+continueButton: 'button:has-text("Continue to")'
+
+# --- Step 2: Expertise & background ---
+industryCombobox: 'role=combobox[name="Industry *"]'
+roleCombobox: 'role=combobox[name="Role *"]'
+yearsInput: 'xpath=//*[starts-with(normalize-space(.),"Years of experience") and string-length(normalize-space(.))<25]/following::input[1]'
+addEducationButton: 'role=button[name="Add education"]'
+degreeCombobox: '[role=combobox]:has-text("Which degree?")'
+fieldOfStudyInput: 'input[placeholder="e.g. Computer Science"]'
+institutionInput: 'input[placeholder="e.g. Stanford University"]'
+graduationYearCombobox: '[role=combobox]:has-text("Select year…")'
+profileDocumentInput: 'input[type="file"]'
+licenseNumberInput: 'xpath=//*[starts-with(normalize-space(.),"License / certification number") and string-length(normalize-space(.))<36]/following::input[1]'
+licenseStateCombobox: 'xpath=//*[starts-with(normalize-space(.),"License state") and string-length(normalize-space(.))<19]/following::*[@role="combobox"][1]'
+
+# --- Step 3: Final steps ---
+gdprCheckbox: 'role=checkbox[name=/data & privacy \(GDPR\)/]'
+hipaaCheckbox: 'role=checkbox[name=/HIPAA obligations/]'
+
+# --- Step 4: Review & submit ---
+agreementTermsCheckbox: 'role=checkbox[name=/^By registering, I confirm/]'
+agreementNdaCheckbox: 'role=checkbox[name=/^I agree to not disclose/]'
+agreementContractorCheckbox: 'role=checkbox[name=/^This is not an employment/]'
+submitRegistrationButton: 'button:has-text("Submit Registration")'
+confirmSubmitButton: 'role=button[name="Confirm & submit"]'
+
+# --- Field-level validation helpers ---
+# The message shown under a field is the first paragraph after its label; {label} is the label start, {max} a length cap, {text} the message.
+fieldMessage: 'xpath=(//*[starts-with(normalize-space(.),"{label}") and string-length(normalize-space(.))<{max}]/following::p)[1][contains(normalize-space(.),"{text}")]'
+firstNameInput: 'input[placeholder="Sarah"]'
+middleNameInput: 'input[placeholder="Optional"]'
+lastNameInput: 'input[placeholder="Johnson"]'
+seniorityLevel: 'xpath=//*[starts-with(normalize-space(.),"Seniority level") and string-length(normalize-space(.))<22]/following::*[@role="combobox"][1]'
+smsConsentChecked: 'role=checkbox[name=/receive SMS updates/][checked]'
+backButton: 'role=button[name=/Back/]'
+pageTitle: 'role=heading[level=1]'

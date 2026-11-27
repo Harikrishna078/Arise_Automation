@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AutomationBackendContract",
+  "description": "Browser automation abstraction — swap playwright/selenium/cypress via config.",
+  "interface": "IAutomationBackend",
+  "methods": [
+    { "name": "launch", "returns": "void" },
+    { "name": "quit", "returns": "void" },
+    { "name": "navigate", "params": ["url"], "returns": "void" },
+    { "name": "click", "params": ["locator"], "returns": "void" },
+    { "name": "type", "params": ["locator", "text"], "returns": "void" },
+    { "name": "waitFor", "params": ["locator", "timeoutMs"], "returns": "void" },
+    { "name": "screenshot", "params": ["filePath"], "returns": "void" },
+    { "name": "getCurrentUrl", "returns": "string" },
+    { "name": "getText", "params": ["locator"], "returns": "string" },
+    { "name": "isVisible", "params": ["locator"], "returns": "boolean" },
+    { "name": "saveSession", "returns": "void" },
+    { "name": "loadSession", "returns": "void" }
+  ],
+  "configKey": "automation.backend",
+  "supportedValues": ["playwright", "selenium", "cypress", "puppeteer", "webdriverio"],
+  "compatibility": {
+    "playwright": ["typescript", "javascript", "python", "java", "ruby"],
+    "selenium": ["typescript", "javascript", "python", "java", "ruby"],
+    "cypress": ["typescript", "javascript"],
+    "puppeteer": ["typescript", "javascript"],
+    "webdriverio": ["typescript", "javascript"]
+  }
+}

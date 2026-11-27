@@ -1,0 +1,46 @@
+plugins:
+  authentication:
+    enabled: false
+    class: NoOpAuthPlugin
+  reporting:
+    enabled: true
+    class: HtmlReportingPlugin
+  database:
+    enabled: false
+    class: NoOpDatabasePlugin
+  cloud:
+    enabled: false
+    class: NoOpCloudPlugin
+  notification:
+    enabled: false
+    class: NoOpNotificationPlugin
+  ai:
+    enabled: false
+    class: NoOpAIPlugin
+  performance:
+    enabled: false
+    class: NoOpPerformancePlugin
+  security:
+    enabled: false
+    class: NoOpSecurityPlugin
+  selfHealing:
+    enabled: false
+    class: NoOpSelfHealingPlugin
+  visualTesting:
+    enabled: false
+    class: NoOpVisualTestingPlugin
+  accessibility:
+    enabled: false
+    class: NoOpAccessibilityPlugin
+  flakyDetection:
+    enabled: false
+    class: NoOpFlakyDetectionPlugin
+  testSelection:
+    enabled: false
+    class: NoOpTestSelectionPlugin
+  smartRetry:
+    enabled: false
+    class: NoOpSmartRetryPlugin
+  analytics:
+    enabled: false
+    class: NoOpAnalyticsPlugin

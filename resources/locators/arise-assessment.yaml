@@ -1,0 +1,12 @@
+# Skills assessment: rules dialog, quiz and result screens (explored live on halo-dev2).
+rulesDialogAgreeCheckbox: '[role=dialog] input[type=checkbox]'
+rulesDialogStartButton: '[role=dialog] button:has-text("Start assessment")'
+# The page banner "Skills Assessment" is also a level-2 heading, so exclude it to get the question itself.
+questionHeading: 'h2:not(:has-text("Skills Assessment"))'
+optionByText: 'xpath=//button[contains(normalize-space(),"{text}")]'
+firstOptionButton: 'role=button[name=/^A\s/] >> nth=0'
+nextQuestionButton: 'role=button[name="Next Question"]'
+submitAssessmentButton: 'role=button[name="Submit Assessment"]'
+messageText: 'text={text} >> nth=0'
+rejectRetestButton: 'xpath=//button[normalize-space()="Take Assessment"]/preceding-sibling::button[normalize-space()="Reject"]'
+takeAssessmentButton: 'role=button[name="Take Assessment"]'

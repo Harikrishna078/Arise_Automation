@@ -1,0 +1,10 @@
+baseUrl:
+apiBaseUrl:
+
+roles:
+  admin:
+    emailKey: 
+    passwordKey: 
+  user:
+    emailKey: AUTO_ROLE_USER_EMAIL
+    passwordKey: AUTO_ROLE_USER_PASSWORD

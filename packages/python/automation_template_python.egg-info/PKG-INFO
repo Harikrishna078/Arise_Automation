@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: automation-template-python
+Version: 1.0.0
+Requires-Python: >=3.11
+Requires-Dist: behave>=1.2.6
+Requires-Dist: playwright>=1.51.0
+Requires-Dist: selenium>=4.28.0
+Requires-Dist: PyYAML>=6.0
+Requires-Dist: webdriver-manager>=4.0.0

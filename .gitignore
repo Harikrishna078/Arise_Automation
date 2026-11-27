@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+target/
+vendor/bundle/
+.bundle/
+
+# Build
+dist/
+build/
+*.class
+*.jar
+
+# Environment & secrets
+.env
+.env.local
+config/environments/dev.local.yaml
+
+# Artifacts (test output: contains emails, cookies and passwords, never commit or share)
+logs/*.log
+**/logs/*.log
+reports/*
+!reports/.gitkeep
+screenshots/*
+!screenshots/.gitkeep
+session_data/
+network/
+traces/
+videos/
+.playwright-mcp/
+*.har
+test-results/
+playwright-report/
+allure-results/
+cypress/videos/
+cypress/screenshots/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# OS
+Thumbs.db

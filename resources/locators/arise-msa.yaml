@@ -1,0 +1,11 @@
+# MSA signing page (OneSpan / Conga Sign sandbox, opened after registration or from the portal).
+# The buttons carry an icon, so their text is not exactly "Next" / "Sign" / "Confirm": match by contained text.
+consentCheckbox: '[data-test-id="ConsentCheckbox"]'
+acceptButton: '[data-test-id="ConsentButton"]'
+nextFieldButton: 'button:has-text("Next") >> nth=0'
+signButton: 'button:has-text("Sign") >> nth=0'
+confirmButton: 'button:has-text("Confirm") >> nth=0'
+moreActionsButton: '[data-test-id="MenuOpenButton"]'
+declineMenuItem: '[data-test-id="DeclineMenuItem"]'
+declineReasonInput: '[data-test-id="PanelForm-TextField-Input-otherReason"]'
+declineButton: '[data-test-id="DeclineToSign-DeclineButton"]'

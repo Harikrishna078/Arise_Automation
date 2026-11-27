@@ -1,0 +1,10 @@
+baseUrl: https://halo-dev2.arise.com/
+apiBaseUrl: https://halo-dev2.arise.com/api
+
+app:
+  expectedTitle: Arise® HALO Expert Network
+
+roles:
+  admin:
+    usernameKey: AUTO_ROLE_ADMIN_USERNAME
+    passwordKey: AUTO_ROLE_ADMIN_PASSWORD

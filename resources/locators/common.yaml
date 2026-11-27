@@ -1,0 +1,5 @@
+# Generic UI elements shared across pages
+loadingSpinner: ".loading, [data-testid=loading]"
+modal: "[role=dialog], .modal"
+modalClose: "[aria-label=Close], .modal-close"
+toast: ".toast, [role=alert]"

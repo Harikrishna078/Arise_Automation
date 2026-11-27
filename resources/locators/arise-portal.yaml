@@ -1,0 +1,35 @@
+# Arise HALO portal access, account setup, MSA prompt and score dashboard (explored live on halo-dev2).
+
+# --- Portal access (route: /portal/access) ---
+setUpAccountLink: 'role=button[name=/Set up your account/]'
+accessEmailInput: 'input[placeholder="you@example.com"]'
+sendCodeButton: 'role=button[name="Send code"]'
+otpInput: 'input[placeholder="12345678"]'
+verifyButton: 'role=button[name="Verify"]'
+messageText: 'text={text}'
+
+# --- Account setup: password and authenticator ---
+createPasswordHeading: 'role=heading[name="Create your password"]'
+passwordInput: 'role=textbox[name="Create a password"]'
+confirmPasswordInput: 'role=textbox[name="Re-enter your password"]'
+continueButton: 'role=button[name="Continue"]'
+authenticatorHeading: 'role=heading[name="Set up your authenticator"]'
+authenticatorKey: 'code'
+authenticatorInput: 'input[placeholder="123456"]'
+finishSetupButton: 'role=button[name="Finish setup"]'
+
+# --- Portal: MSA prompt shown until the agreement is signed ---
+msaPromptHeading: 'role=heading[name="Sign your service agreement"]'
+reviewAndSignButton: 'role=button[name="Review & sign"]'
+msaUnlockNote: 'text=/access to the portal unlocks automatically/'
+
+# --- Score dashboard (route: /score-dashboard) ---
+registrationCompleteHeading: 'role=heading[name="Registration Complete"]'
+assessmentRequiredBadge: 'text="Assessment required"'
+startAssessmentButton: 'role=button[name="Start Assessment"]'
+twoChancesNote: 'text=/two chances to take the assessment/'
+
+# --- Account on hold (after declining the re-assessment) ---
+accountOnHoldTitle: 'text="Account on hold"'
+accountOnHoldMessage: 'text=/Access is restored on/'
+

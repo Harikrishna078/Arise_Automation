@@ -1,0 +1,164 @@
+# Smoke tests — polyglot matrix
+# Runs @smoke against https://example.com (config/environments/ci.yaml)
+
+name: Smoke Tests
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: Automation backend
+        required: false
+        default: playwright
+        type: choice
+        options:
+          - playwright
+          - selenium
+
+env:
+  AUTO_ENV: ci
+  AUTO_HEADLESS: "true"
+  AUTO_BACKEND: ${{ github.event.inputs.backend || 'playwright' }}
+
+jobs:
+  smoke-typescript:
+    name: TypeScript / ${{ env.AUTO_BACKEND }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: packages/typescript/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifacts-typescript
+          path: |
+            logs/
+            reports/
+            screenshots/
+          retention-days: 7
+
+  smoke-javascript:
+    name: JavaScript / ${{ env.AUTO_BACKEND }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/javascript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: packages/javascript/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifacts-javascript
+          path: |
+            logs/
+            reports/
+            screenshots/
+          retention-days: 7
+
+  smoke-python:
+    name: Python / ${{ env.AUTO_BACKEND }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: packages/python/pyproject.toml
+      - run: pip install -e .
+      - run: playwright install --with-deps chromium
+      - run: behave --tags=@smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifacts-python
+          path: |
+            logs/
+            reports/
+            screenshots/
+          retention-days: 7
+
+  smoke-java:
+    name: Java / ${{ env.AUTO_BACKEND }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/java
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - uses: actions/setup-node@v4
+        if: env.AUTO_BACKEND == 'playwright'
+        with:
+          node-version: "20"
+      - name: Install Playwright Chromium
+        if: env.AUTO_BACKEND == 'playwright'
+        run: npx playwright@1.51.0 install --with-deps chromium
+      - run: mvn -B test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifacts-java
+          path: |
+            logs/
+            reports/
+            screenshots/
+          retention-days: 7
+
+  smoke-ruby:
+    name: Ruby / ${{ env.AUTO_BACKEND }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/ruby
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+      - run: bundle install
+      - name: Install Playwright CLI
+        if: env.AUTO_BACKEND == 'playwright'
+        run: |
+          npm install -g playwright@1.51.0
+          playwright install --with-deps chromium
+      - run: bundle exec cucumber --tags @smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifacts-ruby
+          path: |
+            logs/
+            reports/
+            screenshots/
+          retention-days: 7

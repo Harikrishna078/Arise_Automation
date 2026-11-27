@@ -1,0 +1,10 @@
+baseUrl: https://staging.example.com
+apiBaseUrl: https://staging.example.com/api
+
+roles:
+  admin:
+    emailKey: AUTO_ROLE_ADMIN_EMAIL
+    passwordKey: AUTO_ROLE_ADMIN_PASSWORD
+  user:
+    emailKey: AUTO_ROLE_USER_EMAIL
+    passwordKey: AUTO_ROLE_USER_PASSWORD

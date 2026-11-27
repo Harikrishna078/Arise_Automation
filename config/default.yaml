@@ -1,0 +1,46 @@
+automation:
+  backend: playwright
+  browser: chrome
+  headless: false
+  viewport:
+    width: 1280
+    height: 720
+  slowMo: 0
+  video: false
+  trace: false
+
+locators:
+  defaultStrategy: css
+
+timeouts:
+  default: 30000
+  navigation: 60000
+  assertion: 10000
+  step: 120000
+
+retry:
+  maxAttempts: 2
+  backoffMs: 1000
+  retryOn:
+    - TimeoutError
+    - StaleElementReference
+
+paths:
+  reports: reports
+  logs: logs
+  screenshots: screenshots
+  sessionData: session_data
+
+reporting:
+  format: html
+  openOnFailure: false
+  attachScreenshot: true
+
+parallel:
+  workers: 1
+  shardIndex: 0
+  shardTotal: 1
+
+logging:
+  level: INFO
+  name: AutomationTemplate

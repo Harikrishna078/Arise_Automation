@@ -1,0 +1,5 @@
+behave>=1.2.6
+playwright>=1.51.0
+selenium>=4.28.0
+PyYAML>=6.0
+webdriver-manager>=4.0.0

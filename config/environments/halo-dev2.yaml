@@ -1,0 +1,10 @@
+baseUrl: https://halo-dev2.arise.com/
+apiBaseUrl: https://halo-dev2.arise.com/api
+
+# Paths below are relative to baseUrl.
+routes:
+  portalAccess: portal/access
+  portal: portal
+
+app:
+  expectedTitle: Arise® HALO Expert Network

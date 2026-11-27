@@ -1,0 +1,34 @@
+# Test data for the Arise HALO registration journeys. No real person's data and no secrets here.
+personal:
+  firstName: Auto
+  lastName: Tester
+  dob: { month: May, day: '15', year: '2001' }
+  address: 123 Main St
+  city: Austin
+  state: Texas
+  zip: '78701'
+  phone: '9014934538'
+  ssn: '123456789'
+  timeZone: 'CST - Central (UTC-6)'
+education:
+  degree: "Bachelor's"
+  field: Nursing
+  institution: University of Texas
+  graduationYear: '2023'
+profileDocument: testdata/fixtures/sample-profile.pdf
+# Seniority is set by years of experience: first matching range wins.
+levels:
+  - { upTo: 2, level: L1 }
+  - { upTo: 4, level: L2 }
+  - { upTo: 7, level: L3 }
+  - { upTo: 12, level: L4 }
+  - { upTo: 20, level: L5 }
+  - { upTo: 99, level: L6 }
+# Role-specific fields for roles that ask for a license or have starred certifications.
+roles:
+  Clinical RN:
+    industry: Healthcare
+    licenseNumber: RN1234567
+    licenseState: Texas
+    certification: 'RN License*'
+    hipaa: true

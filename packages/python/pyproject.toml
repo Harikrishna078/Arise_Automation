@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "automation-template-python"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = [
+    "behave>=1.2.6",
+    "playwright>=1.51.0",
+    "selenium>=4.28.0",
+    "PyYAML>=6.0",
+    "webdriver-manager>=4.0.0",
+]
+
+[project.scripts]
+auto-smoke = "automation_template.cli:run_smoke"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["automation_template*"]
